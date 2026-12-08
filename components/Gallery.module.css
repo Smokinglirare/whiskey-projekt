@@ -1,0 +1,126 @@
+.section {
+  position: relative;
+  background: var(--bg);
+}
+
+.viewport {
+  height: auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--inset);
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
+  scrollbar-color: rgba(243, 238, 230, 0.35) transparent;
+}
+
+.viewport:focus-visible {
+  outline-offset: -6px;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 1.4vw, 1.35rem);
+  width: max-content;
+  padding: 6vh var(--inset);
+}
+
+.panel {
+  position: relative;
+  flex: 0 0 auto;
+  width: 84vw;
+  aspect-ratio: 3 / 4;
+  margin: 0;
+  scroll-snap-align: start;
+  background: var(--bg);
+}
+
+.panel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.caption {
+  position: absolute;
+  left: 0.85rem;
+  bottom: 0.8rem;
+  display: grid;
+  gap: 0.15rem;
+  width: fit-content;
+  max-width: 11rem;
+  padding: 0.4rem 0.65rem 0.45rem 0.5rem;
+  background: linear-gradient(100deg, rgba(3, 3, 3, 0.72) 0%, rgba(3, 3, 3, 0.42) 72%, rgba(3, 3, 3, 0) 100%);
+}
+
+@media (max-width: 759px) {
+  .panel img {
+    height: calc(100% - 4.5rem);
+  }
+
+  .caption {
+    bottom: 0.55rem;
+    padding: 0;
+    background: none;
+  }
+}
+
+.index {
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  color: var(--amber);
+}
+
+.name {
+  font-family: var(--font-display), serif;
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.section[data-pinned="true"] {
+  background: var(--bg);
+}
+
+.section[data-pinned="true"] .viewport {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  overflow: hidden;
+  scroll-snap-type: none;
+}
+
+.section[data-pinned="true"] .track {
+  height: 100%;
+  padding-block: 0;
+  will-change: transform;
+}
+
+.section[data-pinned="true"] .panel {
+  width: auto;
+  height: min(86dvh, 940px);
+  aspect-ratio: 3 / 4;
+}
+
+@media (min-width: 760px) {
+  .panel {
+    width: min(46vw, 34rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section {
+    height: auto !important;
+  }
+
+  .track {
+    transform: none !important;
+  }
+
+  .viewport {
+    position: relative !important;
+    height: auto !important;
+    overflow-x: auto !important;
+  }
+}

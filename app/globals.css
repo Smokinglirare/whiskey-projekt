@@ -1,0 +1,49 @@
+:root {
+  --bg: #030303;
+  --bone: #f3eee6;
+  --bone-dim: #cfc6ba;
+  --amber: #c9854a;
+  --inset: clamp(1.25rem, 4.6vw, 4.5rem);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--bone);
+  font-family: var(--font-detail), sans-serif;
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+}
+
+a:hover {
+  color: var(--amber);
+}
+
+a:focus-visible,
+[tabindex]:focus-visible {
+  outline: 1px solid var(--amber);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: var(--amber);
+  color: var(--bg);
+}
